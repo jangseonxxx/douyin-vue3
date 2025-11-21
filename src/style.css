@@ -1,0 +1,46 @@
+/* 1. 引入 Tailwind v4 */
+@import "tailwindcss";
+
+/* 2. 配置自定义主题 (直接在这里写) */
+@theme {
+  /* 自定义颜色 */
+  --color-dy-bg: #161823;
+  --color-dy-card: #252632;
+  --color-dy-hover: #33343f;
+  --color-dy-text: #ffffff;
+  --color-dy-text-sec: rgba(255, 255, 255, 0.5);
+  --color-dy-red: #FE2C55;
+  --color-dy-gray: #8A8B91;
+
+
+
+  /* 自定义宽度 */
+  --width-sidebar: 160px;
+  --width-sidebar-sm: 72px;
+}
+
+/* 3. 全局样式 */
+body {
+  background-color: var(--color-dy-bg);
+  color: var(--color-dy-text);
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+/* 4. 工具类 */
+.scrollbar-hide::-webkit-scrollbar {
+    display: none;
+}
+.scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+/* 在 style.css 中确保有基础重置 */
+input[type="range"] {
+  cursor: pointer;
+}
+
+/* 隐藏滚动条 */
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
