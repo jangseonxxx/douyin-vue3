@@ -15,11 +15,4 @@ import MainContent from './components/layout/MainContent.vue';
 </script>
 
 <style>
-/* 全局样式修复，确保 html/body 也是深色 */
-html,
-body {
-    background-color: #161823;
-    margin: 0;
-    padding: 0;
-}
 </style>

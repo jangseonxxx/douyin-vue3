@@ -1,45 +1,40 @@
 <template>
     <aside class="fixed top-[60px] left-0 bottom-0 w-sidebar bg-dy-bg z-40 flex flex-col border-r border-transparent">
-        <div class="flex-1 overflow-y-auto scrollbar-hide py-2 px-5 pb-20">
+        <div class="flex-1 py-2 px-5 pb-20">
             <template v-for="(group, gIndex) in menuGroups" :key="gIndex">
                 <!-- 这个div菜单，共3块 -->
                 <div class="flex flex-col gap-1 mb-3">
-                    <router-link v-for="item in group" :key="item.path" :to="item.path" custom
-                        v-slot="{ navigate, isActive }">
+                    <router-link v-for="item in group" :key="item.path" :to="item.path" custom v-slot="{ navigate, isActive }">
                         <div @click="navigate"
-                            class="flex items-center w-[128px] h-[40px] px-2 ml-auto mr-auto pl-[16px] rounded-xl cursor-pointer transition-all duration-200 group"
+                            class="flex items-center w-[128px] h-[40px] px-2 pl-[16px] rounded-xl cursor-pointer transition-all duration-200 group"
                             :class="[
                                 isActive
                                     ? 'bg-[rgba(255,255,255,0.12)] text-white font-medium'
                                     : 'text-[rgba(255,255,255,0.7)] hover:!bg-[rgba(255,255,255,0.12)] hover:text-white'
                             ]">
-                            <component :is="item.icon" class="shrink-0 mr-4 transition-colors"
-                                :class="isActive ? 'text-white' : 'group-hover:text-white'" />
+                            <component :is="item.icon" class="shrink-0 mr-4 transition-colors"/>
                             <span class="text-[16px] tracking-wide">{{ item.label }}</span>
+                            <IconRefresh v-if="item.label==='推荐'" class="opacity-0 group-hover:opacity-100 ml-4"></IconRefresh>
                         </div>
                     </router-link>
                 </div>
-                <!-- 下面这个div是线 -->
-                <div v-if="gIndex < menuGroups.length - 1" class="mx-4 my-1 border-b border-[rgba(255,255,255,0.08)]">
+                <!-- 线 -->
+                <div v-if="gIndex < menuGroups.length - 1" class="mx-4 my-1 border-b border-[rgba(228,215,215,0.08)]">
                 </div>
             </template>
         </div>
 
-        <div class="absolute bottom-0 left-0 w-full px-6 py-4 bg-dy-bg border-[rgba(255,255,255,0.02)] z-10">
+        <div class="absolute bottom-0 left-0 w-full px-6 py-4 bg-dy-bg z-10">
             <div class="flex items-center justify-between w-full text-gray-500">
-
-                <div class="cursor-pointer hover:text-white transition-colors p-1" title="设置">
+                <div class="cursor-pointer hover:text-white p-1">
                     <IconSetting size="large" />
                 </div>
-
-                <div class="cursor-pointer hover:text-white transition-colors p-1" title="更多">
+                <div class="cursor-pointer hover:text-white p-1">
                     <IconAppCenter size="large" />
                 </div>
-
-                <div class="cursor-pointer hover:text-white transition-colors p-1" title="帮助">
+                <div class="cursor-pointer hover:text-white p-1">
                     <IconHelpCircle size="large" />
                 </div>
-
             </div>
         </div>
 
@@ -51,7 +46,7 @@ import type { Component } from 'vue';
 import {
     IconLikeHeart, IconStar, IconDisc, IconUserAdd, IconUserGroup,
     IconUser, IconLive, IconVideo, IconPlay, IconSetting,
-    IconAppCenter, IconHelpCircle
+    IconAppCenter, IconHelpCircle,IconRefresh
 } from '@kousum/semi-icons-vue';
 
 interface MenuItem {
@@ -81,12 +76,4 @@ const menuGroups: MenuGroup[] = [
 </script>
 
 <style scoped>
-.scrollbar-hide::-webkit-scrollbar {
-    display: none;
-}
-
-.scrollbar-hide {
-    -ms-overflow-style: none;
-    scrollbar-width: none;
-}
 </style>
